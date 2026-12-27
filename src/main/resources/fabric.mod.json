@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "stackmod",
+  "version": "1.0.0",
+  "name": "Stack Mod",
+  "description": "Stacks mobs and dropped items to reduce lag",
+  "environment": "*",
+  "entrypoints": { "main": ["com.example.stackmod.StackMod"] },
+  "mixins": ["stackmod.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" }
+}
