@@ -21,6 +21,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -153,6 +154,7 @@ public final class Stacks {
         if (mob.hasCustomName() && get(mob) <= 1) return false; // ตั้งชื่อเอง
         if (mob instanceof Animal animal && animal.isInLove()) return false;
         if (mob.getAttachedOrElse(NO_MERGE_UNTIL, 0L) > mob.level().getGameTime()) return false;
+        if (mob.getType().getCategory() == MobCategory.MONSTER) return false; // มอนสเตอร์ไม่สแต็ก
         if (mob instanceof TamableAnimal pet && pet.isTame()) return false;
         return !NEVER_STACK.contains(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath());
     }
